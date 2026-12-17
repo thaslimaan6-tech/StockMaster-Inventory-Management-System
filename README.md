@@ -1,119 +1,104 @@
 # 📦 StockMaster – Inventory Management System
 
-**A JavaFX-based desktop application for managing products, suppliers, purchases, sales, inventory levels, and business reports using Java and MySQL.**
+**A JavaFX-based desktop application for managing products, suppliers, purchases, sales, and inventory using Java 21 and MySQL.**
 
-[![Java](https://img.shields.io/badge/Java-21-orange?logo=openjdk)](https://www.oracle.com/java/)
-[![JavaFX](https://img.shields.io/badge/JavaFX-21.0.13-blue)](https://openjfx.io/)
-[![MySQL](https://img.shields.io/badge/Database-MySQL-blue?logo=mysql)](https://www.mysql.com/)
-[![Maven](https://img.shields.io/badge/Build-Maven-C71A36?logo=apachemaven)](https://maven.apache.org/)
-[![Status](https://img.shields.io/badge/Project-Completed-success)]()
-
----
+![Java](https://img.shields.io/badge/Java-21-orange?logo=openjdk)
+![JavaFX](https://img.shields.io/badge/JavaFX-21-blue)
+![MySQL](https://img.shields.io/badge/Database-MySQL-blue?logo=mysql)
+![Maven](https://img.shields.io/badge/Build-Maven-C71A36?logo=apachemaven)
 
 ## 📌 Overview
 
-**StockMaster** is a desktop-based Inventory Management System developed using Java 21, JavaFX, and MySQL.
+StockMaster is a desktop-based Inventory Management System developed using Java, JavaFX, JDBC, and MySQL.
 
-The application provides a centralized platform to manage essential inventory operations, including product management, supplier management, purchase transactions, sales transactions, stock monitoring, and report generation.
+The application provides a centralized platform for managing inventory operations, including product management, supplier management, purchase transactions, sales transactions, stock monitoring, and report generation.
 
-It helps simplify inventory-related activities by maintaining organized records, automatically updating stock quantities after purchases and sales, and providing downloadable reports in Excel and PDF formats.
-
-The project demonstrates the practical integration of object-oriented programming, graphical user interface development, database connectivity, transaction handling, and report generation.
+It simplifies inventory management by maintaining organized records and automatically updating product quantities whenever purchases or sales are processed.
 
 ## ✨ Key Features
 
 ### 1. Product Management
 - Add new products.
-- View available product details.
-- Update existing product information.
+- View all available products.
+- Update product information.
 - Delete product records.
-- Search products by name or category.
+- Search for products.
+- Maintain product prices and stock quantities.
 
 ### 2. Supplier Management
-- Add supplier information.
+- Add supplier details.
 - View supplier records.
-- Update supplier details.
-- Delete suppliers.
-- Search supplier information.
+- Update supplier information.
+- Delete supplier records.
+- Search suppliers.
 
 ### 3. Purchase Management
 - Record product purchases.
 - Maintain supplier and purchase details.
 - Store individual purchase items.
-- Automatically increase product stock after successful purchases.
+- Automatically increase stock after successful purchases.
 
 ### 4. Sales Management
 - Record sales transactions.
 - Maintain sales history.
-- Calculate total sales amounts.
+- Calculate total sale amounts.
 - Validate available stock before processing sales.
 - Automatically decrease stock after successful sales.
+- Reject transactions when stock is insufficient.
 
 ### 5. Stock Management
-- View available product quantities.
-- Monitor current inventory levels.
+- View available inventory.
+- Monitor product quantities.
 - Identify low-stock products.
 - Identify out-of-stock products.
 - Calculate inventory value.
 
-### 6. Reports & Analytics
-Generate three types of reports:
-
-- **Sales Report:** Displays sales transactions and total sales amounts with date-based filtering.
-- **Purchase Report:** Displays purchase transactions, supplier details, and purchase amounts with date-based filtering.
-- **Inventory Report:** Displays product quantities, reorder levels, inventory values, and stock status.
-
-### 7. Report Export
-- Export reports to Excel (`.xlsx`) using Apache POI.
-- Export reports to PDF (`.pdf`) using Apache PDFBox.
-- Save generated reports locally.
-
----
+### 6. Reports
+- Sales reports with date filtering.
+- Purchase reports with supplier details.
+- Inventory reports with stock status and inventory value.
+- Sales and purchase summaries.
 
 ## 🛠️ Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| Java 21 | Core programming language and application logic |
-| JavaFX 21.0.13 | Desktop graphical user interface |
-| MySQL | Relational database management |
-| JDBC | Java–MySQL database connectivity |
-| MySQL Connector/J 9.5.0 | MySQL JDBC driver |
-| Apache Maven | Build automation and dependency management |
-| Apache POI 6.0.0 | Excel report generation |
-| Apache PDFBox 3.0.8 | PDF report generation |
+| Java 21 | Core programming language |
+| JavaFX | Desktop user interface |
+| MySQL | Relational database |
+| JDBC | Database connectivity |
+| MySQL Connector/J | MySQL JDBC driver |
+| Apache Maven | Build and dependency management |
 | Visual Studio Code | Development environment |
 
----
+## 🏗️ Project Architecture
 
-## 🏗️ System Architecture
-
-StockMaster follows a layered application structure.
+StockMaster follows a layered architecture:
 
 ```text
-             USER
-               |
-               v
+          USER
+            |
+            v
      PRESENTATION LAYER
-            JavaFX
-               |
-               v
-    APPLICATION / LOGIC LAYER
-         Java Classes
-               |
-               v
-       DATA ACCESS LAYER
-           DAO Classes
-               |
-               v
-        JDBC CONNECTIVITY
-               |
-               v
-        DATABASE LAYER
-             MySQL
+          JavaFX
+            |
+            v
+      APPLICATION LAYER
+        Java Classes
+            |
+            v
+      DATA ACCESS LAYER
+          DAO Classes
+            |
+            v
+       JDBC CONNECTIVITY
+            |
+            v
+       DATABASE LAYER
+           MySQL
 ```
 
-### Project Structure
+## 📂 Project Structure
 
 ```text
 StockMaster/
@@ -126,20 +111,29 @@ StockMaster/
 │       │           │
 │       │           ├── Main.java
 │       │           │
-│       │           ├── controller/
-│       │           │
 │       │           ├── database/
 │       │           │   └── DBConnection.java
 │       │           │
 │       │           ├── dao/
 │       │           │   ├── ProductDAO.java
+│       │           │   ├── ProductCRUDTest.java
+│       │           │   ├── ProductTest.java
 │       │           │   ├── SupplierDAO.java
+│       │           │   ├── SupplierCRUDTest.java
 │       │           │   ├── PurchaseDAO.java
+│       │           │   ├── PurchaseCRUDTest.java
 │       │           │   ├── SaleDAO.java
+│       │           │   ├── SaleCRUDTest.java
 │       │           │   ├── StockManagementDAO.java
 │       │           │   └── ReportDAO.java
 │       │           │
 │       │           ├── model/
+│       │           │   ├── Product.java
+│       │           │   ├── Supplier.java
+│       │           │   ├── Purchase.java
+│       │           │   ├── PurchaseItem.java
+│       │           │   ├── Sale.java
+│       │           │   └── SaleItem.java
 │       │           │
 │       │           └── view/
 │       │               ├── ProductView.java
@@ -152,12 +146,9 @@ StockMaster/
 │       └── resources/
 │
 ├── pom.xml
+├── .gitignore
 └── README.md
 ```
-
-*The structure above highlights the main application packages and classes.*
-
----
 
 ## 🗄️ Database Design
 
@@ -165,34 +156,31 @@ The application uses a MySQL database named:
 
 `stockmaster_db`
 
-The database operations reference the following tables:
+The database contains the following tables:
 
 | Table | Description |
 |---|---|
-| `products` | Stores product details and current stock quantities. |
-| `suppliers` | Stores supplier information. |
-| `purchases` | Stores purchase transaction details. |
-| `purchase_items` | Stores individual products included in purchases. |
-| `sales` | Stores sales transaction details. |
-| `sale_items` | Stores individual products included in sales. |
-| `admin` | Stores administrator records referenced by transactions. |
+| `admin` | Administrator records |
+| `products` | Product details and stock quantities |
+| `suppliers` | Supplier information |
+| `purchases` | Purchase transaction records |
+| `purchase_items` | Individual purchase details |
+| `sales` | Sales transaction records |
+| `sale_items` | Individual sale details |
 
-The purchase and sales item tables maintain the relationship between transaction records and individual products.
-
----
+Purchase and sales transactions are connected to their respective item records and product records.
 
 ## ⚙️ Installation and Setup
 
-Follow these steps to run StockMaster locally.
-
 ### Prerequisites
 
-Make sure the following software is installed:
+Install the following:
 
-- Java Development Kit (JDK) 21
+- JDK 21
 - Apache Maven
 - MySQL Server
-- Visual Studio Code (or another Java IDE)
+- MySQL Workbench
+- Visual Studio Code or another Java IDE
 
 ### Step 1: Clone the Repository
 
@@ -200,162 +188,120 @@ Make sure the following software is installed:
 git clone https://github.com/thaslimaan6-tech/StockMaster-Inventory-Management-System.git
 ```
 
-### Step 2: Navigate to the Project Directory
+### Step 2: Navigate to the Project
 
 ```bash
 cd StockMaster-Inventory-Management-System
 ```
 
-### Step 3: Configure the MySQL Database
+### Step 3: Create the Database
 
-Create the database in MySQL:
+Open MySQL Workbench and execute:
 
 ```sql
 CREATE DATABASE stockmaster_db;
 ```
 
-Configure the database tables and relationships required by the application before running it.
+Create the seven tables listed in the Database Design section using the SQL schema required by the application.
 
 ### Step 4: Configure Database Credentials
 
-The application reads database credentials through environment variables.
+The application reads MySQL credentials through environment variables.
 
-**Windows PowerShell:**
+In Windows PowerShell:
 
 ```powershell
-$env:STOCKMASTER_DB_USER="root"
-$env:STOCKMASTER_DB_PASSWORD="your_mysql_password"
+$env:STOCKMASTER_DB_USER = "root"
+
+$secure = Read-Host "Enter MySQL password" -AsSecureString
+
+$env:STOCKMASTER_DB_PASSWORD = [System.Net.NetworkCredential]::new("", $secure).Password
 ```
 
-Replace the example password with your own MySQL password.
-
-**Important:** Do not commit database passwords or other sensitive credentials to GitHub.
+**Security Note:** Never upload your database password or private credentials to GitHub.
 
 ### Step 5: Build the Project
 
 ```bash
-mvn clean compile
+mvn clean install
 ```
 
 ### Step 6: Run the Application
 
 ```bash
-mvn javafx:run
+mvn exec:java "-Dexec.mainClass=com.stockmaster.Main"
 ```
 
 The StockMaster desktop application should launch after a successful database connection.
 
----
-
 ## 🔄 Application Workflow
 
-The core inventory workflow is:
-
 ```text
-       PRODUCT MANAGEMENT
-               |
-               v
-       SUPPLIER MANAGEMENT
-               |
-               v
-       PURCHASE MANAGEMENT
-               |
-               v
-       STOCK QUANTITY INCREASES
-               |
-               v
-         SALES MANAGEMENT
-               |
-               v
-       STOCK QUANTITY DECREASES
-               |
-               v
-        STOCK MONITORING
-               |
-               v
+      PRODUCT MANAGEMENT
+              |
+              v
+      SUPPLIER MANAGEMENT
+              |
+              v
+      PURCHASE MANAGEMENT
+              |
+              v
+     AUTOMATIC STOCK INCREASE
+              |
+              v
+       SALES MANAGEMENT
+              |
+              v
+     AUTOMATIC STOCK DEDUCTION
+              |
+              v
+       STOCK MONITORING
+              |
+              v
        REPORTS & ANALYTICS
-               |
-               v
-        EXCEL / PDF EXPORT
 ```
 
----
+## 🧪 Testing
 
-## 🧪 Testing and Validation
+The project includes CRUD test programs and database validation logic for:
 
-The application was tested through the following functional scenarios:
-
-- Product and supplier CRUD operations.
-- Purchase transaction recording.
-- Automatic stock increase after purchases.
-- Sales transaction recording.
-- Stock validation before sales.
-- Automatic stock deduction after sales.
-- Low-stock and out-of-stock identification.
-- Sales and purchase reports with date filtering.
-- Inventory report generation.
-- Excel and PDF report exports.
-
-These tests helped validate the core inventory operations and database interactions.
-
----
-
-## ⚠️ Challenges Faced and Solutions
-
-| Challenge | Resolution |
-|---|---|
-| MySQL connection configuration | Configured JDBC connectivity and environment-based database credentials. |
-| Missing administrator record | Added a valid administrator record for transaction processing. |
-| Stock quantity consistency | Implemented stock updates within purchase and sales database operations. |
-| Insufficient stock during sales | Added stock availability validation before processing sales. |
-| Java compilation and integration errors | Debugged compiler errors and corrected method and variable issues. |
-| Apache POI class-name conflict | Used fully qualified class names for Apache POI Cell objects. |
-| PDF font compatibility | Used PDFBox standard fonts and substituted `Rs.` for the unsupported Rupee symbol. |
-| Maven build issues on Windows | Resolved file-lock issues by closing running Java processes before cleaning build files. |
-
----
+- Product operations.
+- Supplier operations.
+- Purchase transactions.
+- Automatic stock increases.
+- Sales transactions.
+- Automatic stock deductions.
+- Insufficient stock validation.
+- Transaction rollback.
+- Purchase and sales history.
 
 ## 🚀 Future Enhancements
 
-The current version implements the core inventory management workflow. Potential future improvements include:
-
-- **Advanced Dashboard:** Interactive charts for sales, purchases, and stock statistics.
-- **User Authentication:** Secure login with Admin and Employee roles.
-- **Barcode Integration:** Faster product identification and stock entry.
-- **Automated Notifications:** Alerts when products reach their reorder levels.
-- **Cloud Integration:** Centralized inventory access across multiple locations.
-- **Advanced Analytics:** Sales trends, profit analysis, and demand forecasting.
-- **Database Backup:** Automated backup and recovery functionality.
-
----
+- Secure administrator authentication.
+- Employee and role-based access.
+- Barcode scanning integration.
+- Automated low-stock notifications.
+- Advanced sales analytics.
+- Database backup and recovery.
+- Cloud-based inventory management.
 
 ## 🎯 Learning Outcomes
 
-Through the development of StockMaster, we gained practical experience in:
+Developing StockMaster provided practical experience in:
 
 - Object-Oriented Programming using Java.
-- Building desktop applications using JavaFX.
-- Relational database management using MySQL.
-- Database connectivity using JDBC.
-- Implementing CRUD operations using DAO classes.
-- Managing database transactions.
-- Handling application errors and debugging.
-- Generating Excel and PDF documents.
-- Managing project dependencies using Maven.
-
----
+- Desktop application development using JavaFX.
+- Database design and management using MySQL.
+- JDBC connectivity.
+- CRUD operations using DAO classes.
+- Database transaction management.
+- Exception handling and debugging.
+- Maven dependency management.
+- Git and GitHub version control.
 
 ## 👩‍💻 Developer
+**Shaik Asliman Thaslimaan**
 
-**Project:** StockMaster – Inventory Management System
+**Project Name:** StockMaster – Inventory Management System
 
-**GitHub Repository:**  
-[StockMaster-Inventory-Management-System](https://github.com/thaslimaan6-tech/StockMaster-Inventory-Management-System)
-
----
-
-## 📄 License
-
-This project is developed for academic and educational purposes.
-
----
+**GitHub:** [StockMaster Repository](https://github.com/thaslimaan6-tech/StockMaster-Inventory-Management-System)
