@@ -1,0 +1,17 @@
+# Maven generated files
+target/
+
+# Java compiled files
+*.class
+
+# Private credentials
+.env
+.env.*
+!.env.example
+
+# IDE files
+.idea/
+*.iml
+
+# Logs
+*.log
